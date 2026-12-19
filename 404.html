@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ormstungur</title>
+<script>
+// Vísar gömlum slóðum af fyrri síðu á réttan stað á nýju síðunni
+(function () {
+  var hlutar = decodeURIComponent(location.pathname).normalize("NFC").toLowerCase().split("/").filter(Boolean);
+  var rot = /\.github\.io$/.test(location.hostname) && hlutar.length ? "/" + location.pathname.split("/")[1] + "/" : "/";
+  if (rot !== "/") hlutar.shift();
+  var sidur = {
+    "hladvarp-vidtalsthaettir": "vidtol", "barnabok-af-hverju-eg": "af-hverju-eg", "barnabok-draumurinn": "draumurinn",
+    "barnabok-ys-og-thys-ut-af-ollu": "ys-og-thys", "ungmennabok-ofurhetjan": "ofurhetjan", "ungmennabok-eldurinn": "eldurinn",
+    "hladvarp": "sogurnar", "islendingasogur": "sogurnar", "sjónvarpsefni": "mannamal", "barnabaekur": "baekur",
+    "namsefni": "namsefni", "námskeið": "namskeid", "um-okkur": "um-okkur"
+  };
+  var stadur = sidur[hlutar[1]] || sidur[hlutar[0]];
+  location.replace(rot + (stadur ? "#" + stadur : ""));
+})();
+</script>
+</head>
+<body><p><a href="/">Ormstungur</a></p></body>
+</html>
