@@ -2,6 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-YBCnU8i/Z9++5i2WAP/5RtemCPZoA6DL1QNtXCNfJFk=' 'sha256-QVw7uVxQFBhNyYoUSQBmZiG6wK3+YEDa13e0vS4gXfc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://open.spotify.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ormstungur</title>
 <meta name="claude:search" content="Vefsíða hlaðvarpsins Ormstungur, umræðuþáttar á íslensku um Íslendingasögurnar. Á síðunni eru hlekkir á þáttaraðir um hverja sögu, sjónvarpsþætti, barnabækur byggðar á sögunum, námsefni og námskeið fyrir kennara. Gul og appelsínugul síða með teiknuðu merki þáttarins og handteiknuðum myndum úr sögunum.">
@@ -25,10 +26,11 @@
   --card:light-dark(#ffffff,#272c3d);
   --line:light-dark(#e6dccd,#3a4054);
   --link:light-dark(#8e4f35,#f8b870);
-  --hero:light-dark(linear-gradient(160deg,#f3ce03 35%,#f8b870),linear-gradient(160deg,#3a3520 0%,#30374a 75%));
+  --hero:light-dark(linear-gradient(160deg,#f3ce03 35%,#f8b870),linear-gradient(160deg,#5a4608 0%,#3d2f10 55%,#33291a));
   --heroink:light-dark(#22263a,#f6efe2);
   --nott:#22263a;--nott2:#2b3147;--land:#343c55;--lina1:#454d68;--lina2:#59617e;--lina3:#7b829b;
   --hvitt:#fffdf7;--ljost:#e6e2d6;--ljost2:#d9d4c8;--ljost3:#bdb6a6;--blad:#fffaf0;--folgult:#f8e8a0;
+  --ut:cubic-bezier(.23,1,.32,1);--milli:cubic-bezier(.77,0,.175,1);
   --fyrirsogn:Almendra,Georgia,serif;--texti:"Alegreya Sans",system-ui,sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -61,7 +63,7 @@ nav a{color:var(--hvitt);text-decoration:none;font-weight:500;padding:8px 2px;bo
 @media(max-width:1270px){.leitarhnappur{order:1;margin-left:auto}nav{order:2;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}nav a{flex:none}}
 
 /* leit */
-.leitarhnappur{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 12px;border:1px solid var(--lina3);border-radius:999px;background:none;color:var(--hvitt);font:500 17px/1.2 var(--texti);cursor:pointer;transition:border-color .2s}
+.leitarhnappur{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 12px;border:1px solid var(--lina3);border-radius:999px;background:none;color:var(--hvitt);font:500 17px/1.2 var(--texti);cursor:pointer;transition:border-color .2s,scale .16s var(--ut)}
 .leitarhnappur[hidden]{display:none}
 .leitarhnappur:hover{border-color:var(--yellow)}
 .leitarhnappur:focus-visible{outline-color:var(--yellow);border-radius:999px}
@@ -117,7 +119,6 @@ nav a{color:var(--hvitt);text-decoration:none;font-weight:500;padding:8px 2px;bo
 .saga .links a:first-child{font-weight:700}
 .saga .links a:hover{text-decoration-color:currentColor}
 .saga .links a:first-child::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M15.5 12v16l13-8z' fill='%23fff'/%3E%3C/svg%3E");transition:transform .2s}
-.saga .links a:first-child:hover::before{transform:scale(1.08)}
 .saga .links a:first-child:active::before{transform:scale(.95)}
 
 /* mannamál */
@@ -126,9 +127,8 @@ nav a{color:var(--hvitt);text-decoration:none;font-weight:500;padding:8px 2px;bo
 .spilari{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--blad);box-shadow:0 14px 34px rgb(34 38 58/.28)}
 .spilari a{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:3%}
 .spilari iframe{display:block;width:100%;height:100%;border:0}
-.spila{position:absolute;inset:0;margin:auto;width:84px;height:84px;filter:drop-shadow(0 4px 10px rgb(34 38 58/.4));transition:transform .25s}
+.spila{position:absolute;inset:0;margin:auto;width:84px;height:84px;filter:drop-shadow(0 4px 10px rgb(34 38 58/.4));transition:transform .2s var(--ut)}
 .spila circle{fill:var(--navy);stroke:var(--hvitt);stroke-width:3}.spila path{fill:var(--yellow)}
-.spilari a:hover .spila{transform:scale(1.08)}
 @media(max-width:760px){.mann .wrap{grid-template-columns:minmax(0,1fr)}}
 .mann a{color:inherit}
 .mann .btn{background:light-dark(var(--navy),var(--yellow));color:light-dark(var(--hvitt),var(--navy));border-color:light-dark(var(--navy),var(--yellow))}
@@ -136,7 +136,7 @@ nav a{color:var(--hvitt);text-decoration:none;font-weight:500;padding:8px 2px;bo
 .mann .btn.alt:hover{background:rgb(255 255 255/.1)}
 
 /* bækur */
-.books{background:light-dark(#fde9cf,#2a2a30)}
+.books{background:light-dark(#fde9cf,#2b2622)}
 .booklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;list-style:none;padding:0;margin:0 0 36px}
 .bk{background:var(--card);border-radius:16px;padding:22px;border-top:8px solid var(--peach)}
 .bk .based{font-weight:700;color:var(--link);margin:0 0 .5em}
@@ -166,8 +166,8 @@ blockquote a{color:var(--yellow)}
 .res span{display:block;color:var(--soft);font-size:15.5px}
 .kicker{font-family:var(--fyrirsogn);font-weight:700;font-size:22px;margin:0 0 6px}
 .course .cols{align-items:stretch;margin:24px 0 22px}.course .art{align-self:center}
-.course{background:light-dark(#fbf3d0,#272c3d)}
-.course .card{background:var(--card);border-radius:16px;padding:24px 26px}
+.course{background:light-dark(#fbf3d0,#242a3b)}
+.course .card{background:light-dark(var(--card),#30364b);border-radius:16px;padding:24px 26px}
 .mail{font-size:15.5px;color:var(--soft);margin:10px 0 0}
 
 /* um okkur */
@@ -223,13 +223,13 @@ figcaption::after{content:"";display:block;width:120px;height:3px;margin:12px au
 #opnun.blod span{color:transparent}
 #opnun canvas{position:absolute;left:50%;top:-.05em;transform:translateX(-50%)}
 /* sagnakort og spilari */
-.sagnakort{background:var(--nott);color:var(--hvitt);border-radius:16px;padding:16px;display:grid;gap:18px}
+.sagnakort{background:var(--nott);color:var(--hvitt);border-radius:16px;border:1px solid light-dark(transparent,#3a4054);padding:16px;display:grid;gap:18px}
 .sagnakort[hidden]{display:none}
 .kort{position:relative;aspect-ratio:475/323;align-self:center}
 .kort svg{display:block;width:100%;height:100%}
 .kort path{fill:var(--land);stroke:var(--peach);stroke-opacity:.75;stroke-width:1;stroke-linejoin:round}
 .kort button{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;color:var(--hvitt);pointer-events:none;font:700 14px/1.1 var(--fyrirsogn)}
-.kort i{position:absolute;inset:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgb(34 38 58/.8);transition:box-shadow .25s}
+.kort i{position:absolute;inset:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgb(34 38 58/.8);transition:box-shadow .2s,scale .16s var(--ut)}
 .kort b{position:absolute;top:50%;translate:0 -50%;white-space:nowrap;padding:5px 2px;text-shadow:0 0 3px var(--nott),0 0 3px var(--nott),0 0 6px var(--nott)}
 .kort small{display:none;font:400 13.5px/1.2 var(--texti);color:var(--ljost2)}
 .kort i,.kort b{pointer-events:auto;cursor:pointer}
@@ -241,16 +241,16 @@ figcaption::after{content:"";display:block;width:120px;height:3px;margin:12px au
 .kort button:focus-visible{outline-color:var(--yellow);border-radius:50%}
 .nofn{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .nofn::-webkit-scrollbar{display:none}
-.nofn button{flex:none;min-height:44px;padding:8px 16px;border:1px solid var(--lina2);border-radius:999px;background:none;color:var(--hvitt);font:500 16px/1.2 var(--texti);cursor:pointer;transition:background .2s,border-color .2s}
+.nofn button{flex:none;min-height:44px;padding:8px 16px;border:1px solid var(--lina2);border-radius:999px;background:none;color:var(--hvitt);font:500 16px/1.2 var(--texti);cursor:pointer;transition:background .2s,border-color .2s,scale .16s var(--ut)}
 .nofn button:hover{border-color:var(--yellow)}
 .nofn [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--nott);font-weight:700}
 .nofn button:focus-visible{outline-color:var(--hvitt);outline-offset:2px;border-radius:999px}
-.thattakort{display:grid;gap:14px 40px;background:var(--nott);color:var(--hvitt);border-radius:16px;padding:20px 16px;margin-top:20px;scroll-margin-top:130px}
+.thattakort{display:grid;gap:14px 40px;border:1px solid light-dark(transparent,#3a4054);background:var(--nott);color:var(--hvitt);border-radius:16px;padding:20px 16px;margin-top:20px;scroll-margin-top:130px}
 .thattakort h3{font-size:29px;margin:0 0 8px}
 .thattakort p{margin:0 0 14px;font-size:16px;line-height:1.45;color:var(--ljost)}
 .mann .thattakort{grid-column:1/-1;margin:0}
 .thattakort .vidtol.vidtol{max-height:345px}
-@media(min-width:800px){.thattakort{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding:26px}.thattakort .thaettir.thaettir{margin:0;max-height:375px}.thattakort iframe,.thattakort .spilahnappur{height:232px}}
+@media(min-width:800px){.thattakort{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding:26px}.thattakort .thaettir.thaettir{margin:0;max-height:375px}}
 .hlusta{display:flex;flex-direction:column;scroll-margin:130px 0 16px}
 .hlusta h3{font-size:29px;margin:0}
 .hlusta p{margin:0 0 14px;font-size:16px;line-height:1.45;color:var(--ljost)}
@@ -259,6 +259,12 @@ figcaption::after{content:"";display:block;width:120px;height:3px;margin:12px au
 .tomt svg{width:52px;height:52px;margin-bottom:12px}
 .hlusta .tomt p{margin:6px 0 0;max-width:26ch}
 .hlusta:has(.tomt){min-height:0}
+@container (max-width:899px){
+  .tomt{display:grid;grid-template-columns:auto minmax(0,1fr);place-content:normal;justify-items:start;align-items:center;column-gap:14px;text-align:left;padding:14px 16px}
+  .tomt svg{grid-row:1/span 2;width:34px;height:34px;margin:0}
+  .tomt h3{font-size:22px}
+  .hlusta .tomt p{margin:2px 0 0;max-width:none;font-size:15px}
+}
 .hlusta .stadur{margin:2px 0 8px;font-size:15.5px;color:var(--peach)}
 .meira{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px;font-size:16px;color:var(--ljost2)}
 .meira a{display:inline-flex;align-items:center;min-height:44px;color:var(--hvitt);font-weight:700;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:5px}
@@ -272,14 +278,15 @@ figcaption::after{content:"";display:block;width:120px;height:3px;margin:12px au
 :is(.hlusta,.thattakort) .thaettir a::before{content:counter(nr);flex:none;width:1.5em;text-align:right;color:var(--peach);font-variant-numeric:tabular-nums}
 :is(.hlusta,.thattakort) .vidtol a::before{content:none}
 :is(.hlusta,.thattakort) .thaettir a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:5px}
-:is(.hlusta,.thattakort) .thaettir [aria-current]{background:var(--yellow);color:var(--nott);font-weight:700}
+:is(.hlusta,.thattakort) .thaettir{isolation:isolate}
+:is(.hlusta,.thattakort) .thaettir [aria-current]{color:var(--nott);font-weight:700}
+:is(.hlusta,.thattakort) .thaettir [aria-current]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;background:var(--yellow);transform-origin:top}
 :is(.hlusta,.thattakort) .thaettir [aria-current]::before{color:inherit}
 :is(.hlusta,.thattakort) .thaettir a:focus-visible{outline:2px solid var(--hvitt);outline-offset:-3px}
 :is(.hlusta,.thattakort) iframe{flex:none;display:block;width:100%;height:152px;border:0;border-radius:12px;background:var(--navy)}
 :is(.hlusta,.thattakort) .myndskeid iframe{height:auto;aspect-ratio:16/9}
 :is(.hlusta,.thattakort) .spilahnappur{display:grid;min-height:152px;place-content:center;justify-items:center;gap:8px;border-radius:12px;background:var(--navy);color:var(--hvitt);font-weight:700;font-size:19px;text-decoration:none}
-.spilahnappur svg{width:72px;height:72px;transition:transform .25s}
-.spilahnappur:hover svg{transform:scale(1.06)}
+.spilahnappur svg{width:72px;height:72px;transition:transform .2s var(--ut)}
 .spilahnappur:focus-visible{outline-color:var(--yellow)}
 @container (min-width:900px){
   .sagnakort{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto;padding:26px;gap:20px 32px}
@@ -305,28 +312,50 @@ html.lenis{scroll-behavior:auto;height:auto}
 [data-dofnar~=x]{scroll-padding-inline:44px;-webkit-mask:linear-gradient(to right,transparent,#000 var(--a) calc(100% - var(--b)),transparent);mask:linear-gradient(to right,transparent,#000 var(--a) calc(100% - var(--b)),transparent)}
 [data-dofnar~=y]{scroll-padding-block:44px;-webkit-mask:linear-gradient(transparent,#000 var(--a) calc(100% - var(--b)),transparent),linear-gradient(#000,#000) right/12px 100% no-repeat;mask:linear-gradient(transparent,#000 var(--a) calc(100% - var(--b)),transparent),linear-gradient(#000,#000) right/12px 100% no-repeat}
 @media(forced-colors:active){[data-dofnar]{-webkit-mask:none!important;mask:none!important}}
-/* spilarinn lifnar rólega á meðan hann hleðst */
-iframe.hledur{animation:hledur 1.1s ease-in-out .3s infinite alternate}
-@keyframes hledur{to{opacity:.45}}
+/* Spilarinn opnast út úr hnappnum. Mót í sömu lögun heldur plássinu þar til Spotify eða YouTube er tilbúið. */
+.reitur{position:relative}
+.mot{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;border-radius:12px;background:#644d00;transition:opacity .25s var(--ut)}
+.mot::before{content:"";position:absolute;left:12px;top:12px;width:96px;height:96px;border-radius:8px;background:#0d0c08}
+.mot i{position:absolute;left:120px;height:11px;border-radius:6px;background:rgb(255 255 255/.28);animation:bida .9s ease-in-out infinite alternate}
+.mot i:nth-of-type(1){top:42px;width:min(48%,172px)}.mot i:nth-of-type(2){top:66px;width:min(34%,126px);animation-delay:.12s}
+.mot b{position:absolute;right:13px;bottom:13px;width:30px;height:30px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M14.5 11v18l15-9z' fill='%23644d00'/%3E%3C/svg%3E")}
+.myndskeid .mot{background:var(--nott)}
+.myndskeid .mot i,.myndskeid .mot::before{display:none}.myndskeid .mot b{inset:0;margin:auto;width:72px;height:72px}
+.mot.buid{opacity:0}
+@keyframes bida{to{opacity:.4}}
+.spilari{position:relative}.spilari iframe{position:absolute;inset:0;background:var(--nott)}
 
 /* smáar, mjúkar hreyfingar */
 nav a{position:relative}
-nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:2px;background:var(--yellow);scale:0 1;transform-origin:left;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
+nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:2px;background:var(--yellow);scale:0 1;transform-origin:left;transition:scale .2s var(--ut)}
 nav a:hover::after,nav a[aria-current]::after{scale:1 1}
-.btn{transition:translate .3s cubic-bezier(.2,.8,.2,1),background-color .25s}
-.btn:active{translate:0 1px}
-.badge{transition:scale .35s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){
+.btn{transition:translate .2s var(--ut),scale .16s var(--ut),background-color .2s}
+:is(.btn,.leitarhnappur,.nofn button,#leit .loka):active{scale:.97}
+:is(.spilahnappur svg,.spilari a .spila){scale:1;transition:transform .2s var(--ut),scale .16s var(--ut)}
+:is(.spilahnappur:active svg,.spilari a:active .spila){scale:.95}
+.kort button:active i{scale:.85}
+@media(pointer:coarse){
+  .kort button{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .kort i{inset:17px}
+  .kort .h b{left:33px}.kort .v b{right:33px}.kort .n b{bottom:30px}
+}
+.badge{transition:scale .25s var(--ut)}
+@media(hover:hover) and (pointer:fine){
   .btn:hover{translate:0 -2px}
   .brand:hover .badge{scale:1.06}
+  :is(.spilahnappur:hover svg,.spilari a:hover .spila,.saga .links a:first-child:hover::before){transform:scale(1.06)}
 }
-.hlusta>*{animation:birtast .5s cubic-bezier(.2,.8,.2,1) both}
-.hlusta>:nth-child(2){animation-delay:.04s}.hlusta>:nth-child(3){animation-delay:.08s}.hlusta>:nth-child(n+4){animation-delay:.12s}
-@keyframes birtast{from{opacity:0;translate:0 10px}}
+.hlusta>*{animation:birtast .3s var(--ut) both}
+.hlusta>:nth-child(2){animation-delay:.04s}.hlusta>:nth-child(3){animation-delay:.07s}.hlusta>:nth-child(n+4){animation-delay:.09s}
+@keyframes birtast{from{opacity:0;translate:0 8px}}
+@keyframes dofna{from{opacity:0}}
+/* Slökkt á hreyfingum í tækinu: ekkert færist til, hlutir mega þó dofna inn */
 @media(prefers-reduced-motion:reduce){
-  nav a::after,.btn,.badge{transition:none}
+  nav a::after,.badge{transition:none}
   .btn:hover{translate:none}.brand:hover .badge{scale:none}
-  .hlusta>*,iframe.hledur{animation:none}
+  :is(.btn,.leitarhnappur,.nofn button,#leit .loka,.kort button i,.spilahnappur svg,.spilari a .spila):active,.kort button:active i,.spilahnappur:active svg,.spilari a:active .spila{scale:none}
+  :is(.spilahnappur:hover svg,.spilari a:hover .spila,.saga .links a:first-child:hover::before){transform:none}
+  .hlusta>*{animation-name:dofna}.mot i{animation:none}
 }
 
 /* þéttara í síma */
@@ -335,6 +364,7 @@ nav a:hover::after,nav a[aria-current]::after{scale:1 1}
   .band{padding-block:34px}
   .badge{width:40px;height:40px}
   .hero picture img{max-width:250px}
+  .hero .btns{gap:8px}.hero .btn{padding:8px 14px;gap:6px;font-size:15.5px}.hero .btn svg{width:18px;height:18px}
   .intro,.head{margin-bottom:20px}
   .head .art img,.art img,.sagas .art img,.support .art img{max-width:210px}
   .spila{width:68px;height:68px}
@@ -348,8 +378,10 @@ nav a:hover::after,nav a[aria-current]::after{scale:1 1}
   .course .card{padding:18px}
 }
 
+@media(max-width:380px){.hero .btns{gap:6px}.hero .btn{padding:8px 11px;font-size:14.5px}}
+
 /* fótur */
-.foot{background:var(--nott);color:var(--ljost)}
+.foot{border-top:1px solid light-dark(transparent,#3a4054);background:var(--nott);color:var(--ljost)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start}
 .hlekkir{display:flex;flex-wrap:wrap;gap:0 24px;margin:0}.hlekkir a{display:inline-flex;align-items:center;min-height:44px}
 .foot a{color:var(--hvitt)}
@@ -448,7 +480,10 @@ window.opnun = new Promise(buid => {
   const ORD = ["Draumar", "Örlög", "Forspá", "Heiður", "Hefnd", "Svik", "Harmur", "Dauði", "Ormstungur"]; // síðasta orðið er alveg rautt
   const HRADI = 340; // millisekúndur á hvert orð
   const DVOL = 800; // síðasta orðið staldrar við
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return buid();
+  // Opnunin sést einu sinni í hverri heimsókn. Sá sem opnar síðuna aftur fer beint í efnið.
+  let sedOpnun = false;
+  try { sedOpnun = sessionStorage.getItem("opnun") === "1"; sessionStorage.setItem("opnun", "1"); } catch {}
+  if (sedOpnun || matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return buid();
 
   const tjald = document.createElement("div"), gluggi = document.createElement("div"), rulla = document.createElement("p");
   tjald.id = "opnun"; tjald.setAttribute("aria-hidden", "true");
@@ -666,7 +701,7 @@ window.opnun = new Promise(buid => {
           <li><a href="https://open.spotify.com/episode/3ZciMAxWr7mToeuJXzTSGT">Uppgjör</a></li>
         </ol>
       </li>
-      <li class="saga" data-stadur="Drangey á Skagafirði" data-hnit="-19.69,65.95" data-hlid="n">
+      <li class="saga" data-stadur="Drangey í Skagafirði" data-hnit="-19.69,65.95" data-hlid="n">
         <h3>Grettis saga</h3>
         <p>Hjalti og Oddur grípa í Grettis sögu og segja frá ævintýrum Grettis hins sterka.</p>
         <div class="links">
@@ -1020,9 +1055,9 @@ window.opnun = new Promise(buid => {
   </div>
   <div class="wrap"><small>Merki og teikningar: Magnús Dagur. Þáttaröðin „Íslendingasögurnar á mannamáli“ og námsefnið eru styrkt af þróunarsjóði námsgagna.</small></div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
 <script>
 // Mjúkt skrun (Lenis). Ef safnið hleðst ekki, eða slökkt er á hreyfingum, skrunar síðan eins og venjulega.
 const kyrrt = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1052,10 +1087,20 @@ document.addEventListener("click", e => {
   e.preventDefault();
   const rod = mark.closest(".booklist");
   if (rod && rod.scrollWidth > rod.clientWidth) rod.scrollTo({ left: mark.offsetLeft - rod.offsetLeft - 16, behavior: kyrrt ? "auto" : "smooth" });
+  faraA(mark, id);
+  try { history.pushState(null, "", id ? "#" + id : location.pathname + location.search); } catch {}
+});
+function faraA(mark, id) {
   const bil = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   skruna(id ? scrollY + mark.getBoundingClientRect().top - (mark.matches("section") ? document.querySelector("header").offsetHeight - 1 : bil) : 0);
-  try { history.pushState(null, "", id ? "#" + id : location.pathname + location.search); } catch {}
   if (id) { if (!mark.hasAttribute("tabindex")) mark.tabIndex = -1; mark.focus({ preventScroll: true }); }
+}
+// Til baka og áfram í vafranum fara á kaflann sem slóðin vísar á
+history.scrollRestoration = "manual";
+addEventListener("popstate", () => {
+  let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const mark = id ? document.getElementById(id) : document.documentElement;
+  if (mark) faraA(mark, id);
 });
 
 // Valmyndin sýnir hvar maður er staddur
@@ -1080,9 +1125,34 @@ forsidumynd.addEventListener("click", e => {
   rammi.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   rammi.allowFullscreen = true;
   rammi.referrerPolicy = "strict-origin-when-cross-origin";
-  spilari.replaceChildren(rammi);
-  rammi.focus();
+  spilari.append(rammi); // myndin liggur undir þar til spilarinn hefur opnast yfir hana
+  rammi.focus({ preventScroll: true });
+  opnaUr(rammi, forsidumynd.querySelector(".spila"), e).finished.then(() => { if (rammi.isConnected) forsidumynd.remove(); }, () => {});
 });
+
+// Hreyfing sem svarar smelli. Sá sem notar lyklaborð fær breytinguna strax, og sá sem hefur slökkt á hreyfingum sér hlutinn dofna inn.
+const UT = "cubic-bezier(.23,1,.32,1)", MILLI = "cubic-bezier(.77,0,.175,1)";
+const medMus = e => !!e && e.detail > 0;
+function opnaUr(hlutur, hnappur, e) {
+  if (kyrrt || !medMus(e)) return hlutur.animate([{ opacity: 0 }, { opacity: 1 }], { duration: kyrrt ? 200 : 0, easing: UT });
+  const h = hlutur.getBoundingClientRect(), k = hnappur.getBoundingClientRect();
+  const x = k.left + k.width / 2 - h.left, y = k.top + k.height / 2 - h.top;
+  const r = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y));
+  return hlutur.animate([{ clipPath: `circle(${k.width / 2}px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }], { duration: 450, easing: UT });
+}
+// Gula röndin rennur frá þættinum sem var valinn að þeim nýja
+function merkjaThatt(listi, a, e) {
+  const fyrri = listi.querySelector("[aria-current]");
+  if (fyrri === a) return;
+  const fra = fyrri?.getBoundingClientRect(), til = a.getBoundingClientRect(), rammi = listi.getBoundingClientRect();
+  fyrri?.removeAttribute("aria-current");
+  a.setAttribute("aria-current", "true");
+  if (!medMus(e)) return;
+  const sest = fra && fra.bottom > rammi.top && fra.top < rammi.bottom;
+  const byrjun = sest && !kyrrt ? { transform: `translateY(${fra.top - til.top}px) scaleY(${fra.height / til.height})` } : { opacity: 0 };
+  a.animate([byrjun, sest && !kyrrt ? { transform: "none" } : { opacity: 1 }], { duration: 240, easing: sest ? MILLI : UT, pseudoElement: "::after" });
+  a.animate({ color: ["#fffdf7", "#fffdf7", "#22263a"], offset: [0, .45, .7] }, { duration: 240 }); // letrið dökknar þegar röndin er komin undir það
+}
 // Sagnakort og spilari. Spotify hleðst ekki fyrr en smellt er á stað eða „Hlusta“.
 const sagnakort = document.getElementById("sagnakort"), hlusta = document.getElementById("hlusta"), kortreitur = sagnakort.querySelector(".kort"), nofn = sagnakort.querySelector(".nofn");
 const sogur = [...document.querySelectorAll(".saga")];
@@ -1107,7 +1177,7 @@ function dofnar(el) {
 function veljaSogu(saga) {
   sagnakort.querySelectorAll(".kort button, .nofn button").forEach(b => b.setAttribute("aria-pressed", b.saga === saga));
   const nafn = [...nofn.children].find(b => b.saga === saga);
-  nofn.scrollTo({ left: nafn.offsetLeft - nofn.offsetLeft - (nofn.clientWidth - nafn.offsetWidth) / 2, behavior: "smooth" });
+  nofn.scrollTo({ left: nafn.offsetLeft - nofn.offsetLeft - (nofn.clientWidth - nafn.offsetWidth) / 2, behavior: kyrrt ? "auto" : "smooth" });
   if (valinSaga === saga) return;
   valinSaga = saga;
   const hlekkur = hlustaHlekkur(saga) || saga.querySelector('.links a[href*="youtube.com/watch"]');
@@ -1121,6 +1191,7 @@ function veljaSogu(saga) {
   }
   efni.push(saga.querySelector("h3 + p").cloneNode(true));
   const reitur = document.createElement("div");
+  reitur.className = "reitur";
   efni.push(reitur);
   const thaettir = saga.querySelector(".thaettir")?.cloneNode(true);
   if (thaettir) {
@@ -1129,15 +1200,11 @@ function veljaSogu(saga) {
       const a = e.target.closest("a");
       if (!a || !maFella || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      thaettir.velja(a);
+      thaettir.velja(a, e);
     });
-    thaettir.velja = a => { synaSpilara(reitur, a.href, hlekkur.textContent); merkja(a); };
+    thaettir.velja = (a, e) => { synaSpilara(reitur, a.href, hlekkur.textContent); merkjaThatt(thaettir, a, e); };
     efni.push(thaettir);
   }
-  const merkja = a => {
-    thaettir.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    a.setAttribute("aria-current", "true");
-  };
   // Aðrir hlekkir sögunnar (Horfa, Námsefni, barnabók) fara neðst
   const meira = document.createElement("div");
   meira.className = "meira";
@@ -1145,7 +1212,7 @@ function veljaSogu(saga) {
   if (meira.children.length) efni.push(meira);
   hlusta.replaceChildren(...efni);
   if (thaettir) dofnar(thaettir);
-  if (thaettir) merkja(thaettir.querySelector("a"));
+  if (thaettir) merkjaThatt(thaettir, thaettir.querySelector("a"));
   synaSpilara(reitur, hlekkur.href, hlekkur.textContent);
 }
 
@@ -1160,9 +1227,13 @@ function synaSpilara(reitur, slod, ord, heiti = valinSaga.querySelector("h3").te
     rammi.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     rammi.allowFullscreen = true;
     rammi.referrerPolicy = "strict-origin-when-cross-origin";
-    rammi.className = "hledur";
-    rammi.addEventListener("load", () => rammi.classList.remove("hledur"), { once: true });
-    reitur.replaceChildren(rammi);
+    const mot = document.createElement("div"), buid = () => mot.classList.add("buid");
+    mot.className = "mot"; mot.ariaHidden = "true";
+    mot.append(document.createElement("i"), document.createElement("i"), document.createElement("b"));
+    mot.addEventListener("transitionend", () => mot.remove());
+    rammi.addEventListener("load", buid, { once: true });
+    setTimeout(buid, 6000); // mótið má aldrei sitja yfir spilaranum
+    reitur.replaceChildren(rammi, mot);
   } else {
     const a = document.createElement("a");
     a.className = "spilahnappur";
@@ -1182,10 +1253,11 @@ document.querySelectorAll(".thattakort").forEach(spjald => {
     const a = e.target.closest(".spilahnappur, .thaettir a");
     if (!a || !maFella || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
+    const takn = hnappur.isConnected && hnappur.querySelector("svg"), k = takn && takn.getBoundingClientRect();
     synaSpilara(reitur, a.href, "", spjald.querySelector("h3").textContent);
-    thaettir.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    [...thaettir.querySelectorAll("a")].find(x => x.href === a.href).setAttribute("aria-current", "true");
-    if (a === hnappur) reitur.firstElementChild.focus();
+    if (k) opnaUr(reitur, { getBoundingClientRect: () => k }, e);
+    merkjaThatt(thaettir, [...thaettir.querySelectorAll("a")].find(x => x.href === a.href), e);
+    if (a === hnappur) reitur.firstElementChild.focus({ preventScroll: true });
   });
   document.addEventListener("securitypolicyviolation", e => { if (e.blockedURI.includes("spotify")) reitur.replaceChildren(hnappur); });
 });
@@ -1313,12 +1385,18 @@ document.addEventListener("securitypolicyviolation", e => {
     maelaBrunir(listi);
   }
   const loka = () => { gluggi.close(); lenis?.start(); };
-  const synaLeit = () => { if (gluggi.open) return; lenis?.stop(); gluggi.showModal(); inntak.select(); };
+  const synaLeit = e => { if (gluggi.open) return; lenis?.stop(); gluggi.showModal(); inntak.select();
+    // Ctrl/⌘+K opnar strax; smellur á hnappinn fær stutta opnun
+    if (!medMus(e)) return;
+    const timi = { duration: 200, easing: UT };
+    gluggi.animate([kyrrt ? { opacity: 0 } : { opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], timi);
+    gluggi.animate([{ opacity: 0 }, { opacity: 1 }], { ...timi, pseudoElement: "::backdrop" });
+  };
 
   dofnar(listi);
   opna.hidden = false;
   opna.addEventListener("click", synaLeit);
-  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); synaLeit(); } });
+  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); synaLeit(e); } });
   gluggi.addEventListener("close", () => lenis?.start());
   gluggi.addEventListener("click", e => {
     if (e.target === gluggi || e.target.closest(".loka")) return loka();
@@ -1363,36 +1441,36 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
 
     // Forsíða: textinn líður inn þegar opnuninni lýkur. Merkið er kyrrt.
-    const forsida = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 1.4 } })
-      .from(titill, { y: 50, rotation: 6, opacity: 0, stagger: 0.06, ease: "back.out(1.6)" }, 0.1)
-      .from(".hero .wrap > div > *:not(h1)", { y: 30, opacity: 0, stagger: 0.12 }, 0.5);
+    const forsida = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 0.8 } })
+      .from(titill, { y: 40, rotation: 6, opacity: 0, stagger: 0.04, ease: "back.out(1.6)" }, 0)
+      .from(".hero .wrap > div > *:not(h1)", { y: 20, opacity: 0, stagger: 0.07 }, 0.25);
     window.opnun.then(() => forsida.play());
 
     // Fyrirsagnir, spjöld og textar líða inn þegar skrunað er að þeim
     const hlutir = ".intro > *, .sagnakort, #vidtol, .mann .wrap > div, .head > div, .booklist > li, blockquote, .cols > div, .person, .support .wrap > div, .support .btn";
-    gsap.set(hlutir, { y: 36, opacity: 0 });
+    gsap.set(hlutir, { y: 24, opacity: 0 });
     gsap.set(".booklist > li", { y: 0, scale: 0.96 }); // svo hlekkir úr sögunum lendi rétt á bókinni
     ScrollTrigger.batch(hlutir, {
       start: "top 92%", once: true,
-      onEnter: hopur => gsap.to(hopur, { y: 0, scale: 1, opacity: 1, duration: 1.2, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity" })
+      onEnter: hopur => gsap.to(hopur, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.06, clearProps: "transform,opacity" })
     });
 
     // Orðin í fyrirsögnum kaflanna líða inn eitt af öðru
     fyrirsagnir.forEach(([h, ord]) => gsap.from(ord, {
-      y: 34, opacity: 0, duration: 1.2, ease: "power3.out", stagger: 0.12,
+      y: 24, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.06,
       scrollTrigger: { trigger: h, start: "top 90%", once: true }
     }));
 
     // Sögustaðirnir birtast einn af öðrum á kortinu
     gsap.from(".kort i", {
-      scale: 0, duration: 0.7, ease: "back.out(2.5)", stagger: 0.12, delay: 0.4, clearProps: "transform",
+      scale: 0.5, opacity: 0, duration: 0.5, ease: "back.out(2.5)", stagger: 0.06, delay: 0.15, clearProps: "transform,opacity",
       scrollTrigger: { trigger: ".sagnakort", start: "top 70%", once: true }
     });
 
     // Teikningarnar birtast mjúklega og fljóta svo með skruninu
     gsap.utils.toArray("main figure").forEach(mynd => {
       gsap.from(mynd, {
-        opacity: 0, scale: 0.94, duration: 1.6, ease: "power3.out",
+        opacity: 0, scale: 0.96, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: mynd, start: "top 90%", once: true }
       });
       gsap.fromTo(mynd.querySelector("img"), { y: 8 }, {
